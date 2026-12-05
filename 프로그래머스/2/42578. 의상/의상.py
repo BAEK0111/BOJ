@@ -1,15 +1,10 @@
-import math
-from collections import Counter
-
 def solution(clothes):
-    dict_clothes = dict(clothes)
-    type = []
-    for v in dict_clothes.values():
-        type.append(v)
-
-    counter = Counter(type)
-    sum = 1
-    for i in counter.values():
-        sum *= (i+1)
-
-    return sum - 1
+    answer = 1
+    d = {}
+    for c in clothes:
+        d[c[1]] = d.get(c[1], 0) + 1
+        
+    for i in d:
+        answer *= (d.get(i) + 1)
+    
+    return answer - 1
